@@ -60,16 +60,16 @@ cp .env.example .env
 
 ## Estrutura do monorepo
 ### Apps
-- [apps/mcp-server](/home/marcos/www/mcp-holyrics/apps/mcp-server): servidor MCP que vai registrar e expor as tools usadas pelo cliente MCP
-- [apps/llm-orchestrator](/home/marcos/www/mcp-holyrics/apps/llm-orchestrator): camada que vai transformar linguagem natural em chamadas seguras de tools
-- [apps/ops-ui](/home/marcos/www/mcp-holyrics/apps/ops-ui): painel operacional para jobs, auditoria, confirmacoes e status do sistema
+- [apps/mcp-server](./apps/mcp-server): servidor MCP que vai registrar e expor as tools usadas pelo cliente MCP
+- [apps/llm-orchestrator](./apps/llm-orchestrator): camada que vai transformar linguagem natural em chamadas seguras de tools
+- [apps/ops-ui](./apps/ops-ui): painel operacional para jobs, auditoria, confirmacoes e status do sistema
 
 ### Packages
-- [packages/shared](/home/marcos/www/mcp-holyrics/packages/shared): utilitarios compartilhados do workspace, como `config`, `errors`, `logger` e `result`
-- [packages/tool-contracts](/home/marcos/www/mcp-holyrics/packages/tool-contracts): contratos e tipos de entrada/saida das tools MCP
-- [packages/domain](/home/marcos/www/mcp-holyrics/packages/domain): entidades e regras centrais do dominio do sistema
-- [packages/holyrics-client](/home/marcos/www/mcp-holyrics/packages/holyrics-client): adapter HTTP para a API do Holyrics, com autenticacao, transporte e mapeamento de erros
-- [packages/scheduler](/home/marcos/www/mcp-holyrics/packages/scheduler): agendamento local de execucoes, retries e persistencia de jobs
+- [packages/shared](./packages/shared): utilitarios compartilhados do workspace, como `config`, `errors`, `logger` e `result`
+- [packages/tool-contracts](./packages/tool-contracts): contratos e tipos de entrada/saida das tools MCP
+- [packages/domain](./packages/domain): entidades e regras centrais do dominio do sistema
+- [packages/holyrics-client](./packages/holyrics-client): adapter HTTP para a API do Holyrics, com autenticacao, transporte e mapeamento de erros
+- [packages/scheduler](./packages/scheduler): agendamento local de execucoes, retries e persistencia de jobs
 
 ## Responsabilidade de cada package
 ### `@mcp-holyrics/shared`
@@ -120,10 +120,10 @@ Responsavel por:
 - Fase 2 ainda nao iniciada: cliente Holyrics e primeiros casos de uso
 
 ## Documentacao complementar
-- [mcp-holyrics-execution-plan.md](/home/marcos/www/mcp-holyrics/docs/mcp-holyrics-execution-plan.md)
-- [phase-0-api-matrix.md](/home/marcos/www/mcp-holyrics/docs/phase-0-api-matrix.md)
-- [phase-0-v1-baseline.md](/home/marcos/www/mcp-holyrics/docs/phase-0-v1-baseline.md)
-- [phase-0-backlog.md](/home/marcos/www/mcp-holyrics/docs/phase-0-backlog.md)
+- [mcp-holyrics-execution-plan.md](./docs/mcp-holyrics-execution-plan.md)
+- [phase-0-api-matrix.md](./docs/phase-0-api-matrix.md)
+- [phase-0-v1-baseline.md](./docs/phase-0-v1-baseline.md)
+- [phase-0-backlog.md](./docs/phase-0-backlog.md)
 
 ## Observacoes importantes
 - CRUD premium no Holyrics exige `Holyrics Plan` e permissao avancada habilitada
