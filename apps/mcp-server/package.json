@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "dependencies": {
+    "@mcp-holyrics/domain": "workspace:*",
+    "@mcp-holyrics/holyrics-client": "workspace:*",
+    "@mcp-holyrics/shared": "workspace:*",
+    "@mcp-holyrics/tool-contracts": "workspace:*"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "node --enable-source-maps src/index.ts",

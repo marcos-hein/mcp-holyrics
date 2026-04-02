@@ -8,7 +8,10 @@ Este arquivo existe para preservar contexto e padroes do projeto entre sessoes. 
 ## Estado atual
 - Fase 0 concluida: descoberta tecnica, baseline do v1 e backlog inicial
 - Fase 1 concluida: scaffold do monorepo, `pnpm`, `turbo`, TypeScript, lint e testes validados
-- Fase 2 ainda nao iniciada: cliente Holyrics e primeiros casos de uso reais
+- Fase 2 em andamento:
+- `packages/holyrics-client` implementado para leitura
+- `packages/domain` com use cases de leitura
+- `apps/mcp-server` com registry inicial das tools de leitura
 
 ## Objetivos do produto
 - expor tools MCP para consultar e alterar dados do Holyrics
@@ -35,6 +38,7 @@ Fluxo esperado:
 ### `apps/mcp-server`
 - registrar e expor tools MCP
 - nao chamar a API Holyrics diretamente sem passar pelo dominio e client
+- estado atual: registry interno pronto, servidor MCP real ainda nao implementado
 
 ### `apps/llm-orchestrator`
 - interpretar linguagem natural
@@ -48,6 +52,7 @@ Fluxo esperado:
 
 ### `packages/shared`
 - `config`, `logger`, `errors`, `result`
+- `loadConfig()` deve ser o ponto unico para ler configuracao de ambiente
 
 ### `packages/tool-contracts`
 - contratos de entrada e saida das tools
@@ -64,6 +69,7 @@ Fluxo esperado:
 - encapsular toda chamada HTTP ao Holyrics
 - implementar auth `token` e `hash`
 - mapear erros e capacidades da API
+- estado atual: leitura implementada para agenda, eventos, letras, textos e midias
 
 ### `packages/scheduler`
 - jobs agendados
@@ -126,12 +132,13 @@ Todos os fluxos mutaveis devem considerar:
 
 ## Ordem recomendada de implementacao
 1. `packages/holyrics-client`
-2. tools MCP de leitura: `get_schedules`, `get_events`, `search_lyrics`, `search_media`
-3. primeiro fluxo mutavel seguro: adicionar musica/midia em evento
-4. orquestracao por linguagem natural
-5. CRUD premium
-6. scheduler e auditoria persistente
-7. `ops-ui`
+2. tools MCP de leitura: `get_schedules`, `get_events`, `search_lyrics`, `search_texts`, `search_media`
+3. servidor MCP real em `apps/mcp-server`
+4. primeiro fluxo mutavel seguro: adicionar musica/midia em evento
+5. orquestracao por linguagem natural
+6. CRUD premium
+7. scheduler e auditoria persistente
+8. `ops-ui`
 
 ## O que evitar
 - acoplar MCP diretamente ao client HTTP

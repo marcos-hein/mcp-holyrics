@@ -13,6 +13,8 @@
     "lint": "turbo run lint",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
+    "typecheck:shared": "pnpm --filter @mcp-holyrics/shared typecheck",
+    "typecheck:watch": "turbo run typecheck --watch",
     "clean": "turbo run clean"
   },
   "devDependencies": {

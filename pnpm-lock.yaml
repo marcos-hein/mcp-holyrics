@@ -35,11 +35,31 @@ importers:
 
   apps/llm-orchestrator: {}
 
-  apps/mcp-server: {}
+  apps/mcp-server:
+    dependencies:
+      '@mcp-holyrics/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
+      '@mcp-holyrics/holyrics-client':
+        specifier: workspace:*
+        version: link:../../packages/holyrics-client
+      '@mcp-holyrics/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+      '@mcp-holyrics/tool-contracts':
+        specifier: workspace:*
+        version: link:../../packages/tool-contracts
 
   apps/ops-ui: {}
 
-  packages/domain: {}
+  packages/domain:
+    dependencies:
+      '@mcp-holyrics/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@mcp-holyrics/tool-contracts':
+        specifier: workspace:*
+        version: link:../tool-contracts
 
   packages/holyrics-client: {}
 
@@ -47,7 +67,11 @@ importers:
 
   packages/shared: {}
 
-  packages/tool-contracts: {}
+  packages/tool-contracts:
+    dependencies:
+      '@mcp-holyrics/shared':
+        specifier: workspace:*
+        version: link:../shared
 
 packages:
 

@@ -20,24 +20,25 @@ Prioridade: `P0`
 ## Epic 2: Integracao Holyrics
 Prioridade: `P0`
 
-- implementar client HTTP base do Holyrics
-- implementar auth mode `token`
-- implementar strategy para auth mode `hash`
-- mapear erros locais e remotos para erro tipado
-- implementar `GetSchedules`
-- implementar `GetEvents`
-- implementar `GetCurrentSchedule`
-- implementar `SearchLyrics`
-- implementar `SearchText`
-- implementar `GetAudios` / `GetVideos` / `GetImages` / `GetFiles`
+- [x] implementar client HTTP base do Holyrics
+- [x] implementar auth mode `token`
+- [x] implementar strategy para auth mode `hash`
+- [x] mapear erros locais e remotos para erro tipado
+- [x] implementar `GetSchedules`
+- [x] implementar `GetEvents`
+- [ ] implementar `GetCurrentSchedule`
+- [x] implementar `SearchLyrics`
+- [x] implementar `SearchText`
+- [x] implementar `GetAudios` / `GetVideos` / `GetImages` / `GetFiles`
 
 ## Epic 3: Primeiro slice funcional MCP
 Prioridade: `P0`
 
-- expor tool `get_schedules`
-- expor tool `get_events`
-- expor tool `search_media`
-- expor tool `search_lyrics`
+- [x] expor tool `get_schedules`
+- [x] expor tool `get_events`
+- [x] expor tool `search_media`
+- [x] expor tool `search_lyrics`
+- [x] expor tool `search_texts`
 - validar schemas com `zod`
 - padronizar output `{ ok, data, error, warnings, traceId }`
 - adicionar logs e `traceId`

@@ -2,7 +2,7 @@
 
 Monorepo em TypeScript para operar o Holyrics via MCP, com interpretacao de linguagem natural, busca de midias, CRUD de conteudos/eventos e automacao segura de playlist e agenda.
 
-O projeto esta sendo construido em fases. Neste momento, a fundacao do monorepo ja esta pronta e a proxima etapa e implementar o cliente da API do Holyrics e as primeiras tools MCP.
+O projeto esta sendo construido em fases. Neste momento, a fundacao do monorepo ja esta pronta e a Fase 2 ja possui a primeira camada funcional de leitura: client HTTP real do Holyrics, casos de uso de leitura e registry inicial de tools no `mcp-server`.
 
 ## Objetivo
 - expor tools MCP para consultar e alterar dados do Holyrics
@@ -54,6 +54,8 @@ cp .env.example .env
 - `pnpm dev`: roda os apps em modo desenvolvimento via `turbo`
 - `pnpm build`: compila todos os pacotes e apps
 - `pnpm typecheck`: valida TypeScript no monorepo
+- `pnpm typecheck:shared`: valida somente o package `@mcp-holyrics/shared`
+- `pnpm typecheck:watch`: executa a checagem de tipos em modo watch
 - `pnpm lint`: executa lint em todos os pacotes
 - `pnpm test`: executa testes do workspace
 - `pnpm clean`: limpa artefatos locais
@@ -75,6 +77,7 @@ cp .env.example .env
 ### `@mcp-holyrics/shared`
 Responsavel por infraestrutura transversal:
 - configuracao do ambiente
+- `loadConfig()` para ler `.env` e `process.env`
 - erros tipados
 - logger padrao
 - tipo de retorno comum para casos de uso e tools
@@ -84,6 +87,7 @@ Responsavel por:
 - definir inputs e outputs das tools MCP
 - padronizar `requestId`, `idempotencyKey` e contratos de busca
 - centralizar os tipos que serao compartilhados entre `mcp-server`, `domain` e `llm-orchestrator`
+- hoje contem contratos para `get_schedules`, `get_events`, `search_lyrics`, `search_texts` e `search_media`
 
 ### `@mcp-holyrics/domain`
 Responsavel por:
@@ -91,6 +95,7 @@ Responsavel por:
 - regras de seguranca e validacao
 - casos de uso
 - politicas de confirmacao e resolucao de ambiguidades
+- hoje contem use cases de leitura para agenda, eventos, letras, textos e midias
 
 ### `@mcp-holyrics/holyrics-client`
 Responsavel por:
@@ -98,6 +103,7 @@ Responsavel por:
 - implementar autenticacao `token` e `hash`
 - abstrair diferencas entre chamadas locais e futuras chamadas remotas
 - mapear respostas e erros da API para tipos internos
+- hoje suporta `GetSchedules`, `GetEvents`, `SearchLyrics`, `SearchText`, `GetAudios`, `GetVideos`, `GetImages` e `GetFiles`
 
 ### `@mcp-holyrics/scheduler`
 Responsavel por:
@@ -117,7 +123,16 @@ Responsavel por:
 ## Estado atual
 - Fase 0 concluida: descoberta tecnica, baseline e backlog inicial
 - Fase 1 concluida: scaffold do monorepo, configs base e validacao de `typecheck`, `lint` e `test`
-- Fase 2 ainda nao iniciada: cliente Holyrics e primeiros casos de uso
+- Fase 2 em andamento:
+- `packages/holyrics-client` implementado com auth `token/hash`, timeout e erros tipados
+- `packages/domain` com use cases de leitura
+- `apps/mcp-server` com registry inicial das tools de leitura
+- tools de leitura disponiveis no registry:
+- `get_schedules`
+- `get_events`
+- `search_lyrics`
+- `search_texts`
+- `search_media`
 
 ## Documentacao complementar
 - [mcp-holyrics-execution-plan.md](./docs/mcp-holyrics-execution-plan.md)
@@ -128,4 +143,5 @@ Responsavel por:
 ## Observacoes importantes
 - CRUD premium no Holyrics exige `Holyrics Plan` e permissao avancada habilitada
 - operacoes com `event_id` em playlist dependem de `Holyrics v2.26.0+`
-- neste momento os apps estao em estado de scaffold, ainda sem integracao real com a API
+- o projeto ja possui integracao real com a API do Holyrics no `packages/holyrics-client`
+- o `apps/mcp-server` ainda nao sobe um servidor MCP real com `@modelcontextprotocol/sdk`; por enquanto ele expone um registry interno de tools

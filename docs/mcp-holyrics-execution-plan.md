@@ -91,6 +91,13 @@ Checklist:
 Criterio de pronto:
 - qualquer acao do Holyrics usada pelo sistema pode ser chamada sem depender de MCP ou LLM
 
+Status atual:
+- cliente HTTP real implementado com auth `token/hash`, timeout e erros tipados
+- metodos de leitura implementados para agenda, eventos, letras, textos e midias
+- use cases de leitura implementados no dominio
+- testes do client e do dominio cobrindo leitura ja existentes
+- proximo corte: fluxo mutavel seguro e/ou servidor MCP real
+
 ## Fase 3: Contratos MCP e tools seguras
 Objetivo: expor as capacidades como tools previsiveis, tipadas e auditaveis.
 
@@ -131,6 +138,16 @@ Checklist:
 
 Criterio de pronto:
 - MCP server ja consegue operar de forma deterministica mesmo sem o orquestrador LLM
+
+Status atual:
+- contratos de leitura ja existem em `packages/tool-contracts`
+- `apps/mcp-server` ja possui registry interno para:
+- `get_schedules`
+- `get_events`
+- `search_lyrics`
+- `search_texts`
+- `search_media`
+- ainda falta subir um servidor MCP real usando `@modelcontextprotocol/sdk`
 
 ## Fase 4: Orquestrador de linguagem natural
 Objetivo: converter frases do usuario em chamadas seguras de tools.
